@@ -200,7 +200,7 @@ function AtlasCFMLoot_AddContainerItemTooltip(frame, itemID)
 			if numLines and numLines > 0 then
 				local lastLine = _G["AtlasCFMLootTooltipTextLeft" .. numLines]
 				if lastLine and lastLine:GetText() then
-					lastLine:SetText(lastLine:GetText() .. "\n\n" .. BLUE .. L["ItemID:"] .. " " .. itemID)
+					lastLine:SetText(lastLine:GetText() .. "\n\n|cff6b6b6b" .. L["ItemID:"] .. " " .. itemID)
 				end
 				--AtlasCFMLootTooltip:AddLine(BLUE..L["ItemID:"].." "..itemID,1,1,1,true)
 			end

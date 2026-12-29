@@ -314,7 +314,7 @@ local function ShowCraftedItemTooltip(link, anchorTooltip, anchorFrame)
 		AtlasCFMLootTooltip2:AddLine(extra, nil, nil, nil, true)
 	end
 	if AtlasCFMOptions.TooltipShowID then
-		AtlasCFMLootTooltip2:AddLine(BLUE .. L["ItemID:"] .. " " .. itemID, nil, nil, nil, true)
+		AtlasCFMLootTooltip2:AddLine("|cff6b6b6b" .. L["ItemID:"] .. " " .. itemID, nil, nil, nil, true)
 	end
 	AtlasCFMLootTooltip2:Show()
 end
@@ -373,7 +373,7 @@ local function HandleItemTooltip(itemID, dropRate, anchor)
 		AtlasCFMLootTooltip:AddLine(L["Drop Rate:"] .. " " .. dropRate, 0, .5, .7)
 	end
 	if AtlasCFMOptions.TooltipShowID and itemID and tonumber(itemID) > 0 then
-		AtlasCFMLootTooltip:AddLine(L["ItemID:"] .. " " .. itemID, 0, .5, .7)
+		AtlasCFMLootTooltip:AddLine(L["ItemID:"] .. " " .. itemID, .42, .42, .42)
 	end
 	AtlasCFMLootTooltip:Show()
 end

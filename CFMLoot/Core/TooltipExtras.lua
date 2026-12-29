@@ -7,7 +7,6 @@ local _G = getfenv()
 local AtlasCFM = _G.AtlasCFM or {}
 AtlasCFM.TooltipExtras = {}
 
-local BLUE = AtlasCFM.Colors.BLUE
 local L = AtlasCFM.Localization.UI
 
 -- Create the icon frame
@@ -50,7 +49,7 @@ function AtlasCFM.TooltipExtras.AddItemID(tooltip, itemID)
     -- Check if it's already there to prevent double IDs
     -- In 1.12 we don't have a reliable way to check lines without iterating
     -- but Extend is usually called once per show.
-    tooltip:AddLine(BLUE .. L["ItemID:"] .. " " .. itemID)
+    tooltip:AddLine("|cff6b6b6b" .. L["ItemID:"] .. " " .. itemID)
     tooltip:Show() -- Force resize to include the new lines correctly
 end
 
