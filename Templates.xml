@@ -1,0 +1,9 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- [70938] the 1.12 OptionsButtonTemplate (gone from the modern client): UIPanelButtonTemplate, 90x21, small fonts -->
+	<Button name="AtlasCFMOptionsButtonTemplate" inherits="UIPanelButtonTemplate" virtual="true">
+		<Size x="90" y="21"/>
+		<NormalFont style="GameFontHighlightSmall"/>
+		<HighlightFont style="GameFontHighlightSmall"/>
+		<DisabledFont style="GameFontDisableSmall"/>
+	</Button>
+</Ui>
