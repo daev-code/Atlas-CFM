@@ -129,6 +129,16 @@ local function NotifyCallbacks()
     end
 end
 
+-- Local change: the index is built in the background by a coroutine that hands the frame back when
+-- its time is up. Whole steps ran in one frame before, which froze the game after every login.
+local BUDGET = 2 -- milliseconds per frame
+local builder, sliceStart
+local function Breathe()
+    if builder and coroutine.running() == builder and debugprofilestop() - sliceStart >= BUDGET then
+        coroutine.yield()
+    end
+end
+
 -- Internal: Helper for Tooltip indexing (recursive list processing)
 local itemToSetMap = {} -- Temporary map for set categories
 
@@ -154,6 +164,7 @@ end
 local function indexQuests(questList, instanceName)
     if not questList then return end
     for _, quest in pairs(questList) do
+        Breathe()
         if quest.Rewards then
             for _, reward in pairs(quest.Rewards) do
                 local rID = type(reward) == "table" and reward.id or reward
@@ -197,6 +208,7 @@ local function indexProfItems(spellList, profPages, typeName)
         local foundProfName = nil
 
         for _, profEntry in ipairs(profPages) do
+            Breathe()
             local pageKey = profEntry.pageKey
             local profName = profEntry.name
             if AtlasCFMLoot_Data[pageKey] and AtlasCFM.LootUtils.IsItemInLootPage(AtlasCFMLoot_Data[pageKey], spellID) then
@@ -265,6 +277,7 @@ end
 local function IndexList(list, source, locationInfo)
     if not list then return end
     for i = 1, #(list) do
+        Breathe()
         local el = list[i]
         local id = type(el) == "table" and (el.id or el[1]) or el
 
@@ -399,6 +412,7 @@ local function IndexList(list, source, locationInfo)
                 for _, name in ipairs(names) do
                     DataIndex.SkillCache[name] = skillText
                 end
+                Breathe()
             end
         end
 
@@ -613,39 +627,30 @@ function DataIndex.BuildIndex(incremental)
     end
 
     if incremental then
-        local currentKeyIndex = 1
-        local CHUNK_SIZE = 10 -- Slightly reduced chunk size as we do more work (skill indexing)
-
-        local function IndexLootTablesChunk()
-            local count = 0
-            local n = #(lootKeys)
-            while currentKeyIndex <= n and count < CHUNK_SIZE do
-                local key = lootKeys[currentKeyIndex]
+        builder = coroutine.create(function()
+            for _, step in ipairs(steps) do
+                step()
+                Breathe()
+            end
+            for _, key in ipairs(lootKeys) do
                 IndexOneLootTable(key)
-                currentKeyIndex = currentKeyIndex + 1
-                count = count + 1
+                Breathe()
             end
-
-            if currentKeyIndex <= n then
-                AtlasCFM.Timer.Start(0.02, IndexLootTablesChunk)
-            else
-                FinalizeIndexing()
+            FinalizeIndexing()
+        end)
+        local driver = CreateFrame("Frame")
+        driver:SetScript("OnUpdate", function(self)
+            sliceStart = debugprofilestop()
+            local ok, err = coroutine.resume(builder)
+            if not ok or coroutine.status(builder) == "dead" then
+                self:SetScript("OnUpdate", nil)
+                builder = nil
+                if not ok then
+                    DataIndex.isIndexing = false
+                    geterrorhandler()(err)
+                end
             end
-        end
-
-        -- Start execution
-        local currentStep = 1
-        local function RunNextStep()
-            if currentStep > #(steps) then
-                AtlasCFM.Timer.Start(0.02, IndexLootTablesChunk)
-                return
-            end
-            steps[currentStep]()
-            currentStep = currentStep + 1
-            AtlasCFM.Timer.Start(0.02, RunNextStep)
-        end
-
-        RunNextStep()
+        end)
     else
         -- Synchronous execution
         for _, step in ipairs(steps) do
@@ -693,8 +698,8 @@ function DataIndex.GetItemSource(itemID)
     -- Sets logic (if not indexed yet or missed)
     -- We can't easily do GetItemSetCategory without full scan, so we rely on BuildIndex.
 
-    -- Cache as missing
-    DataIndex.SourceCache[itemID] = false
+    -- Cache as missing, but not while the index is still being built
+    if DataIndex.isIndexed then DataIndex.SourceCache[itemID] = false end
     return nil
 end
 
