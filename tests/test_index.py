@@ -1,6 +1,6 @@
 """Loads Atlas-CFM in the loose mock client and times its index build, frame by frame."""
 import re,time; from pathlib import Path; import lupa.lua51 as lupa
-T=Path(__file__).resolve().parent; A=T.parent/'Atlas-CFM'
+T=Path(__file__).resolve().parent; A=T.parent
 L=lupa.LuaRuntime(encoding='utf-8'); L.execute((T/'mock.lua').read_text(encoding='utf-8'))
 g=L.globals(); clock=time.perf_counter; g.pyclock=lambda: clock()*1000
 L.execute(r'''debugprofilestop=pyclock WorldFrame=CreateFrame("Frame","WorldFrame") function geterrorhandler() return function(e) print("ERR",e) end end

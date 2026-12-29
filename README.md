@@ -1,3 +1,44 @@
+# Atlas-CFM for WoW Forever
+
+Maps, loot tables and quests for dungeons and raids. For the WoW Forever client (Interface 16001). Not tested on Blizzard's servers.
+
+The maps and loot include custom dungeons, raids and items.
+
+## Where it comes from
+
+| | |
+|---|---|
+| Copy of | https://octowow.st/git/praxis/Atlas-CFM |
+| Started from | commit [`152e8e9f9f`](https://octowow.st/git/praxis/Atlas-CFM/commit/152e8e9f9fa78835eeb373c7237f026f618ff81f), version 1.60 |
+| Authors | CFM and others, Forever version published by praxis. The original is https://github.com/byCFM2/Atlas-CFM |
+| Licence | GPL-2.0 or later, see `LICENSE` |
+
+This isn't the authors' version. Please report problems with it here, not to them.
+
+## What we changed
+
+- The search index is built a little at a time in the background, so the game no longer freezes after login.
+- The item ID line in tooltips is muted.
+
+More in [CHANGELOG.md](CHANGELOG.md). [Every changed line](https://github.com/daev-code/Atlas-CFM/compare/60d5426f33...main).
+
+## Install
+
+`git clone https://github.com/daev-code/Atlas-CFM.git` in `Interface\AddOns`, or give that link to a tool that installs addons
+from git. If you download the zip instead, rename the folder in it to `Atlas-CFM`: the game needs that exact name.
+
+It replaces the original version: both use the same folder and settings.
+
+## Tests
+
+Offline, against a simulated game. They need Python with `lupa` and nothing else.
+
+    python -I tests/all.py
+
+---
+
+The original readme:
+
 # Atlas-CFM for OctoWoW (modern client port)
 
 This is a port of **Atlas-CFM 1.60** by CFM (https://github.com/byCFM2/Atlas-CFM, GPL-2.0-or-later) to the OctoWoW
