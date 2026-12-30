@@ -13,8 +13,8 @@ The maps and loot include custom dungeons, raids and items.
 | Authors | CFM and others, Forever version published by praxis. The original is https://github.com/byCFM2/Atlas-CFM |
 | Licence | GPL-2.0 or later, see `LICENSE` |
 
-This isn't the authors' version but, at least for now, a quick fix of it. If you want to contribute, please consider
-the original first: see [CONTRIBUTING.md](CONTRIBUTING.md). Problems with our changes belong here, not with the authors.
+This isn't the authors' version but, at least for now, a quick fix of it. The authors aren't responsible for our
+changes. To contribute, please go to the original: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What we changed
 
