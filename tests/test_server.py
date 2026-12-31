@@ -1,0 +1,22 @@
+"""Which server's content "Auto" shows: custom content on the Forever client, a manual choice always wins."""
+from pathlib import Path; import lupa.lua51 as lupa
+code=(Path(__file__).resolve().parent.parent/'CFMAtlas'/'AtlasServer.lua').read_text(encoding='utf-8')
+def client(build,interface,choice='Auto',realm="Test'Realm"):
+    L=lupa.LuaRuntime(encoding='utf-8')
+    L.globals().args=L.table(build,interface,choice,realm)
+    L.execute("local b,i,c,r=args[1],args[2],args[3],args[4] function GetBuildInfo() return b,'1','x',i end function GetRealmName() return r end AtlasCFMOptions={AtlasServer=c}")
+    L.execute(code)
+    seen=L.eval("function(s) return AtlasCFM.Server.IsVisible({servers={AtlasCFM.Server[s]}}) end")
+    return L.eval("AtlasCFM.Server.GetActive()"),seen('TURTLE'),seen('TURTLE1'),seen('VANILLA_PLUS')
+def eq(got,want,what): assert got==want,(what,got)
+custom=('Turtle WoW',True,True,False); classic=('Classic',False,False,False)
+eq(client('1.60.1',16001),custom,'Forever client')
+eq(client('1.60.2',16002),custom,'a later Forever client')
+eq(client('1.60.1',16001,'Classic'),classic,'Forever client, set to Classic by hand')
+eq(client('1.18.1',11200),custom,'1.12 client with its own version number')
+eq(client('1.17.2',11200),('Turtle WoW 1.17.2',False,True,False),'the same, older')
+eq(client('1.12.1',11200),classic,'plain 1.12')
+eq(client('1.15.8',11508),classic,'Classic Era')
+eq(client('1.12.1',None),classic,'no interface number')
+eq(client('1.12.1',11200,realm='Hogger'),('Vanilla Plus',False,False,True),'realm name')
+print('server choice: ok, 9 clients')

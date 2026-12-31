@@ -20,6 +20,7 @@ changes. To contribute, please go to the original: see [CONTRIBUTING.md](CONTRIB
 
 - The search index is built a little at a time in the background, so the game no longer freezes after login.
 - The item ID line in tooltips is muted.
+- With the Server option on "Auto", the custom dungeons, raids, world bosses and items show on the Forever client. They were hidden. If your server has none of them, set it to "Classic".
 
 More in [CHANGELOG.md](CHANGELOG.md). [Every changed line](https://github.com/daev-code/Atlas-CFM/compare/60d5426f33...main).
 

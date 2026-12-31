@@ -30,7 +30,7 @@ function AtlasCFM.Server.Detect()
     if currentDetectedServer then return currentDetectedServer end
 
     local realm = GetRealmName()
-    local build = GetBuildInfo()
+    local build, _, _, interface = GetBuildInfo()
 
     -- Check build version for Turtle WoW
     if build == "1.18.1" then
@@ -38,6 +38,13 @@ function AtlasCFM.Server.Detect()
         return currentDetectedServer
     elseif build == "1.17.2" then
         currentDetectedServer = AtlasCFM.Server.TURTLE1
+        return currentDetectedServer
+    end
+
+    -- Local change: the Forever client (Interface 16001) has the custom content too. It isn't known by the
+    -- version numbers above, so without this it counts as Classic and all custom content is hidden.
+    if interface and interface >= 16000 and interface < 17000 then
+        currentDetectedServer = AtlasCFM.Server.TURTLE
         return currentDetectedServer
     end
 
