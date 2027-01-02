@@ -8,7 +8,7 @@ The maps and loot include custom dungeons, raids and items.
 
 | | |
 |---|---|
-| Copy of | https://octowow.st/git/praxis/Atlas-CFM |
+| Based on | https://octowow.st/git/praxis/Atlas-CFM |
 | Started from | commit [`152e8e9f9f`](https://octowow.st/git/praxis/Atlas-CFM/commit/152e8e9f9fa78835eeb373c7237f026f618ff81f), version 1.60 |
 | Authors | CFM and others, Forever version published by praxis. The original is https://github.com/byCFM2/Atlas-CFM |
 | Licence | GPL-2.0 or later, see `LICENSE` |
